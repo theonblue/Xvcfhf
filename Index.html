@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffc2d9, #ffe6f0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #b83268;
+}
+
+.container {
+    width: 88%;
+    max-width: 400px;
+    padding: 35px 22px;
+    background: rgba(255,255,255,0.65);
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(190, 60, 110, 0.2);
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji {
+    font-size: 65px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+h1 {
+    margin: 15px 0;
+    font-size: 32px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: #85415d;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #ec6b9c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #e99ab8;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.9);
+}
+
+#surprise {
+    display: none;
+    margin-top: 22px;
+    animation: appear 1s ease;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="emoji">🍀</div>
+
+    <h1>GOOD LUCK!!</h1>
+
+    <p>
+        Hey you! ❤️<br>
+        I just want to wish you the best of luck!
+        Believe in yourself because I know
+        you can do it.
+    </p>
+
+    <p>
+        Don't be nervous. Take a deep breath,
+        do your best, and remember that
+        someone is always cheering for you!
+    </p>
+
+    <button onclick="showMessage()">
+        Open Your Surprise 💌
+    </button>
+
+    <div id="surprise">
+        <h2>YOU GOT THIS!! 🥺❤️</h2>
+        <p>
+            No matter what happens, I'm already
+            proud of you. Give it your best shot!
+            I believe in you so much.
+            Sending you lots of luck and hugs! 🫂
+        </p>
+        <h2>MWAAAA! 💗</h2>
+    </div>
+
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("surprise").style.display = "block";
+    document.querySelector("button").innerText = "Good luck, my favorite person! ❤️";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💕", "💗", "🌸", "✨"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
